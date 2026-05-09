@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جمعية الثمار بني حشيش النموذجية</title>
+    <!-- External Styles -->
+    <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- html2pdf.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+    <div class="top-bar">
+        <div class="hamburger" id="hamburger">☰</div>
+        <div id="userInfo" style="margin-right: auto; padding: 0 15px; font-weight: bold; color: var(--primary-color);"></div>
+        <div class="notification-wrapper" id="notificationWrapper">
+            <button class="lang-toggle-btn" id="langToggle">🌐 EN</button>
+            <div class="bell-icon" id="bellIcon">
+                🔔
+                <span class="notification-badge" id="notificationBadge">0</span>
+            </div>
+            <div class="notification-dropdown" id="notificationDropdown">
+                <div class="notification-header">الإشعارات</div>
+                <div class="notification-list" id="notificationList">
+                    <div class="no-notifications">لا توجد إشعارات جديدة</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="toastContainer" class="toast-container"></div>
+    
+    <div class="chat-wrapper" id="chatWrapper">
+        <div class="chat-bubble" id="chatBubble">💬</div>
+        <div class="chat-widget" id="chatWidget">
+            <div class="chat-header">
+                <span>المساعد الزراعي</span>
+                <span id="closeChat" style="cursor:pointer">✖</span>
+            </div>
+            <div class="chat-body" id="chatBody"></div>
+            <div class="chat-footer">
+                <input type="text" id="chatInput" placeholder="اسأل سؤالاً زراعياً...">
+                <button id="sendChat">إرسال</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="overlay" id="overlay"></div>
+
+    <div class="sidebar" id="sidebar">
+        <div class="close-btn" id="closeBtn">✖</div>
+        <div class="menu-items" id="menuItems">
+            <div class="menu-item" data-id="landmarks"><span>📍</span> معالم زراعي</div>
+            <div class="menu-item" data-id="climate"><span>☁️</span> توقعات مناخية</div>
+            <div class="menu-item" data-id="pests"><span>🐛</span> إدارة شاملة للآفات</div>
+            <div class="menu-item" data-id="sharia"><span>🕌</span> إدارة الصلاة للشريعة</div>
+            <div class="menu-item" data-id="irrigation"><span>💧</span> إدارة متكاملة للري</div>
+            <div class="menu-item" data-id="soil"><span>🌱</span> إدارة متكاملة لنوع التربة</div>
+            <div class="menu-item" data-id="industry"><span>🏭</span> إدارة الصناعة التحويلية</div>
+            <div class="menu-item" data-id="fertilization"><span>🧪</span> إدارة وحيدة للتسميد</div>
+            <div class="menu-item" data-id="pruning"><span>✂️</span> إدارة مربع التقليم</div>
+        </div>
+        <button class="cta-button" id="consultBtn">استشارة المهندس طارق الصرفي</button>
+
+        <!-- Sidebar content will be dynamically updated for owner -->
+    </div>
+
+    <!-- Login Cover -->
+    <div class="login-cover" id="loginCover">
+        <div class="login-card">
+            <h1 aria-label="Association Name">جمعية الثمار بني حشيش النموذجية</h1>
+            <p id="loginDesc">أدخل رقم المزارع أو رمز المالك</p>
+            <div id="loginNameWrapper" style="width:100%; margin-bottom:15px;">
+                <input type="text" id="loginRealName" placeholder="الاسم الحقيقي / Real Name" aria-label="Real Name" style="width:100%; padding:12px; border:1px solid #ddd; border-radius:10px; margin-bottom:5px;">
+                <small id="loginWarning" style="color:#d32f2f; font-size:0.7rem; display:block; line-height:1.2;">تحذير: إذا لم تدخل اسمك الحقيقي، فسيتم حذف حسابك فورًا من قبل المالك. / Warning: If you do not enter your real name, your account will be deleted immediately by the owner.</small>
+            </div>
+            <input type="password" id="loginCode" placeholder="أدخل الرمز هنا" aria-label="Login Code">
+            <button id="loginBtn" aria-label="Login Button">دخول</button>
+            <p class="login-hint">للمالك: 1234567890 | للمزارع: 11111</p>
+        </div>
+    </div>
+
+    <div style="text-align:center; padding-bottom: 20px;">
+        <div id="headerLogoContainer"></div>
+        <h1 id="welcomeTitle">مرحبًا، المنصة الزراعية قيد الإنشاء</h1>
+    </div>
+
+    <div class="content-container" id="contentArea"></div>
+
+    <footer>
+        <p>© 2024 جمعية الثمار بني حشيش النموذجية - منطقة بني حشيش</p>
+    </footer>
+
+    <!-- External Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
